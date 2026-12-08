@@ -1,127 +1,186 @@
-# SkyBase
+# SkyBase — Aviation Ground Operations & Inventory Management
 
-SkyBase adalah prototipe dashboard operasional untuk Groundcrew, Warehouse, dan Supervisor dengan gaya antarmuka glassmorphism. Proyek ini memanfaatkan Next.js App Router dan Turbopack sehingga iterasi pengembangan berjalan cepat.
+[![Next.js](https://img.shields.io/badge/Next.js-15.5.7-black?logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.1.0-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![CI](https://github.com/hisyamardnsyahx/SkyBase-Garuda-PAD/actions/workflows/ci.yml/badge.svg)](https://github.com/hisyamardnsyahx/SkyBase-Garuda-PAD/actions/workflows/ci.yml)
 
-## Ringkasan
+**SkyBase** is a role-based aviation operations dashboard built with Next.js App Router and TypeScript. It serves as a unified operational workspace for **Groundcrew**, **Warehouse**, and **Supervisor** teams to manage **DOC** (Document) and **ASE** (Aviation Support Equipment) inventories, aircraft validations, warehouse requests, flight schedules, and PDF operational reports.
 
-- **Tujuan**: menyediakan single source of truth untuk monitoring stok dokumen, validasi barang, dan manajemen penerbangan lintas peran.
-- **Teknologi utama**: Next.js 15 + React 19, TypeScript, Tailwind CSS 4, lucide-react, serta komponen kaca kustom.
-- **Status saat ini**: data masih berupa dummy di dalam file komponen. Integrasi API atau basis data dapat ditambahkan tanpa mengubah struktur utama.
+---
 
-## Fitur Utama
+## Table of Contents
 
-- Navigasi berbasis peran melalui grup route `src/app/(dashboard)` (groundcrew, warehouse, supervisor).
-- Tata letak reusable `PageLayout` dengan sidebar kaca dan top bar lengket.
-- Komponen `GlassCard` dan `GlassDataTable` untuk tampilan tabel bercahaya dengan dukungan render sel kustom.
-- Halaman interaktif dengan form, dialog modal (memakai `createPortal`), dan penyimpanan role aktif di `sessionStorage`.
-- Landing page login (`src/app/page.tsx`) yang mengarahkan pengguna menuju dashboard groundcrew.
+- [Key Features](#key-features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Environment Variables](#environment-variables)
+- [Available Scripts](#available-scripts)
+- [Role-Based Routes](#role-based-routes)
+- [API & Documentation](#api--documentation)
+- [CI/CD](#cicd)
 
-## Stack Teknologi
+---
 
-| Area      | Detail                                                      |
-| --------- | ----------------------------------------------------------- |
-| Framework | Next.js 15 (App Router, Turbopack)                          |
-| Bahasa    | TypeScript dengan strict mode                               |
-| UI        | Tailwind CSS 4 (via `@tailwindcss/postcss`) + styling kaca  |
-| Ikon      | lucide-react                                                |
-| Linting   | ESLint flat config (`next/core-web-vitals`)                 |
-| Font      | Geist family (`next/font`)                                  |
+## Key Features
 
-## Prasyarat
+- **Role-Based Access & Navigation**: Dedicated dashboards and route groups for `Groundcrew`, `Warehouse`, and `Supervisor` with persistent auth context and token-based session handling.
+- **DOC & ASE Inventory Control**: Manage warehouse stock, groundcrew stock, item transfers to aircraft, and item replacement workflows during inspections.
+- **Aircraft Validation & Inspection**: Track flight schedules by aircraft registration, validate onboard DOC/ASE readiness, and inspect flight status.
+- **Warehouse Request Workflow**: Submit, review, approve/reject, and audit warehouse stock requests with history tracking.
+- **Flight & Account Management**: Supervisor tools for scheduling/rescheduling flights and creating/editing Groundcrew & Warehouse user accounts.
+- **PDF Report Generation**: Client-side operational flight and inventory recapitulation reports generated via `jspdf` and `jspdf-autotable`.
+- **Real-Time Role-Filtered Notifications**: Centralized notification feed and header popover filtered by user role.
 
-- Node.js >= 18.18 (disarankan Node 20 LTS).
-- npm 10+ atau alternatif seperti pnpm, bun, maupun yarn.
+---
 
-## Instalasi dan Pengembangan
+## Tech Stack
 
-1. Install dependency:
+| Layer | Technology |
+| --- | --- |
+| **Framework** | Next.js 15.5.7 (App Router, Turbopack) |
+| **UI Library** | React 19.1.0, Radix UI (`label`, `popover`, `slot`), Lucide Icons |
+| **Language** | TypeScript 5 (`strict: true`) |
+| **Styling** | Tailwind CSS 4 (`@tailwindcss/postcss`, `tw-animate-css`), custom Glassmorphism UI |
+| **Utilities** | `date-fns`, `react-day-picker`, `clsx`, `tailwind-merge`, `class-variance-authority` |
+| **Reporting** | `jspdf`, `jspdf-autotable` |
+| **Quality & Testing** | ESLint 9 (`eslint-config-next`), Playwright (`@playwright/test`) |
+
+---
+
+## Project Structure
+
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── ci.yml                       # Automated lint, typecheck, and build CI
+├── docs/
+│   ├── API_DOCUMENTATION.md             # REST API reference (Laravel Sanctum)
+│   ├── openapi.json                     # OpenAPI / Swagger specification
+│   ├── Skybase_API.postman_collection.json
+│   └── SRS-SkyBase-3-Des-2025.pdf       # Software Requirements Specification
+├── public/                              # Static SVG icons and brand assets
+├── src/
+│   ├── app/
+│   │   ├── (dashboard)/
+│   │   │   ├── groundcrew/              # Groundcrew dashboard, stock, validation, reports
+│   │   │   ├── warehouse/               # Warehouse dashboard, inventory, requests, history
+│   │   │   ├── supervisor/              # Supervisor dashboard, flights, accounts, reports
+│   │   │   ├── notifications/           # Notification list & detail views
+│   │   │   └── profile/                 # Shared profile route
+│   │   ├── globals.css                  # Tailwind 4 theme & global styles
+│   │   ├── layout.tsx                   # Root layout & Geist fonts
+│   │   └── page.tsx                     # Login landing page
+│   ├── component/                       # Shared UI & layout components (GlassCard, Sidebar, Topbar, etc.)
+│   ├── components/                      # Base UI primitives
+│   ├── context/                         # AuthContext & NotificationContext
+│   ├── hooks/                           # Custom React hooks
+│   ├── lib/
+│   │   ├── api/skybase.ts               # Typed API client for SkyBase backend
+│   │   ├── auth/storage.ts              # Token & user session storage helpers
+│   │   ├── pdfGenerator.ts              # PDF report builder
+│   │   └── utils.ts                     # Shared utility functions
+│   └── types/                           # TypeScript API & domain interfaces
+├── tests/                               # Playwright test directory
+├── .env.example                         # Environment variable template
+├── eslint.config.mjs                    # ESLint flat configuration
+├── next.config.ts                       # Next.js configuration
+├── package.json
+└── tsconfig.json                        # TypeScript compiler configuration
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** `>= 20.x` (LTS recommended)
+- **npm** `>= 10.x` (or `pnpm`)
+
+### Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/hisyamardnsyahx/SkyBase-Garuda-PAD.git
+   cd SkyBase-Garuda-PAD
+   ```
+
+2. **Install dependencies**
+
    ```bash
    npm install
-   # atau pnpm install / bun install / yarn install
    ```
-2. Jalankan server pengembangan:
+
+3. **Configure environment variables**
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+   Update `NEXT_PUBLIC_API_BASE_URL` in `.env.local` if you are pointing to a local backend instance (e.g., `http://localhost:8080/api`).
+
+4. **Run the development server**
+
    ```bash
    npm run dev
    ```
-3. Buka [http://localhost:3000](http://localhost:3000) di browser untuk melihat aplikasi.
 
-### Akses Dashboard
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Untuk mengakses dashboard sesuai peran, tambahkan path berikut setelah URL aplikasi:
+---
 
-- **Groundcrew**: `/groundcrew/dashboard`
-- **Warehouse**: `/warehouse/dashboard`
-- **Supervisor**: `/supervisor/dashboard`
+## Environment Variables
 
-### Skrip NPM
+| Variable | Description | Default |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_BASE_URL` | Base URL for the SkyBase Laravel Sanctum REST API | `https://skybase.novarentech.web.id/api` |
 
-- `npm run dev` - menjalankan Next.js dengan Turbopack.
-- `npm run build` - membuat bundel produksi.
-- `npm run start` - menjalankan server produksi dari hasil build.
-- `npm run lint` - memeriksa kualitas kode dan potensi bug.
+---
 
-## Struktur Proyek
+## Available Scripts
 
-```
-src/
-|- app/
-|  |- (dashboard)/
-|  |  |- groundcrew/
-|  |  |  |- dashboard/
-|  |  |  |- stok-barang/
-|  |  |  |- validasi-barang/
-|  |  |  \- profile/page.tsx  -> ekspor ProfilePage
-|  |  |- warehouse/...        -> request, inventaris, dll.
-|  |  \- supervisor/...       -> manajemen-akun, penerbangan, dll.
-|  |- layout.tsx              -> root layout, font Geist.
-|  \- page.tsx                -> halaman login.
-\- component/
-   |- PageLayout.tsx          -> layout utama plus sidebar/topbar.
-   |- Sidebar.tsx             -> item navigasi per peran.
-   |- Topbar.tsx              -> profil pengguna dan tombol notifikasi.
-   |- Glasscard.tsx           -> wrapper kaca reusable.
-   |- GlassDataTable.tsx      -> tabel kaca dengan render sel kustom.
-   |- ProfilePage.tsx         -> halaman profil multi-peran.
-   \- ButtonBlue.tsx          -> tombol utilitas di halaman login.
-```
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start Next.js development server with Turbopack |
+| `npm run build` | Build production bundle with Turbopack |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint across the codebase |
+| `npx tsc --noEmit` | Run TypeScript strict type-checking |
 
-Alias `@/*` (lihat `tsconfig.json`) memudahkan impor komponen tanpa path relatif yang dalam.
+---
 
-## Komponen Inti
+## Role-Based Routes
 
-- **PageLayout** (`src/component/PageLayout.tsx`)  
-  Menggabungkan sidebar, top bar, dan konten utama. Properti `sidebarRole` menentukan set menu aktif dan disimpan di `sessionStorage` untuk dipakai kembali.
+| Role | Primary Routes |
+| --- | --- |
+| **Groundcrew** | `/groundcrew/dashboard`, `/groundcrew/stok-barang`, `/groundcrew/validasi-barang`, `/groundcrew/laporan`, `/groundcrew/profile` |
+| **Warehouse** | `/warehouse/dashboard`, `/warehouse/inventaris`, `/warehouse/request`, `/warehouse/riwayat`, `/warehouse/laporan`, `/warehouse/profile` |
+| **Supervisor** | `/supervisor/dashboard`, `/supervisor/penerbangan`, `/supervisor/manajemen-akun`, `/supervisor/laporan`, `/supervisor/profile` |
+| **Shared** | `/notifications`, `/notifications/[id]`, `/profile` |
 
-- **Sidebar** (`src/component/Sidebar.tsx`)  
-  Membuat daftar navigasi berdasarkan role (`groundcrew`, `warehouse`, `supervisor`) serta menyorot rute aktif menggunakan `usePathname`.
+---
 
-- **Topbar** (`src/component/Topbar.tsx`)  
-  Menampilkan informasi pengguna, tombol notifikasi, dan memastikan role tetap konsisten ketika pengguna membuka halaman profil.
+## API & Documentation
 
-- **GlassCard & GlassDataTable**  
-  Menyediakan efek glassmorphism lengkap dengan SVG filter, backdrop blur, dan varian `flat` bila efek kaca tidak diperlukan.
+This frontend integrates with a Laravel Sanctum REST API via [`src/lib/api/skybase.ts`](src/lib/api/skybase.ts). Detailed API contracts and requirement specifications are located in [`docs/`](docs/):
 
-- **Halaman stok barang dan penerbangan**  
-  Menunjukkan pola dialog modal berbasis `createPortal`, pencarian, dan kontrol form detail menggunakan React hook.
+- [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md) — Endpoint guide, authentication, and test credentials
+- [`docs/openapi.json`](docs/openapi.json) — Machine-readable API schema
+- [`docs/Skybase_API.postman_collection.json`](docs/Skybase_API.postman_collection.json) — Ready-to-import Postman collection
+- [`docs/SRS-SkyBase-3-Des-2025.pdf`](docs/SRS-SkyBase-3-Des-2025.pdf) — Software Requirements Specification
 
-## Data Dummy dan Integrasi
+---
 
-- Saat ini data tabel diambil dari konstanta pada masing-masing file (misalnya `flightSchedules` di `groundcrew/validasi-barang/page.tsx`).
-- Untuk menghubungkan dengan API, ganti konstanta tersebut dengan fetcher (server action atau client fetch) lalu kelola state sesuai kebutuhan.
-- Pertimbangkan membuat utilitas data (contoh `src/lib/api.ts`) agar logika akses data terpusat.
+## CI/CD
 
-## Styling dan Aksesibilitas
+GitHub Actions workflow at [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request to `main`:
 
-- Tailwind 4 diaktifkan lewat `globals.css` dan `@theme inline`. Ubah variabel CSS `--background` dan `--foreground` untuk menyesuaikan tema.
-- Komponen interaktif menggunakan atribut `aria-*` dan `aria-label` guna menjaga aksesibilitas dasar.
-- Untuk performa pada perangkat menengah, pertimbangkan memakai varian `flat` di `GlassDataTable` bila efek blur berat.
-
-## Linting
-
-Jalankan `npm run lint` sebelum commit untuk memastikan standar Next.js terpenuhi. ESLint mengabaikan folder build (`.next`, `out`) melalui konfigurasi flat.
-
-## Rencana Pengembangan Lanjutan
-
-- Hubungkan data ke API atau basis data nyata dan tambahkan state global jika diperlukan.
-- Sempurnakan halaman dashboard lain yang masih memakai placeholder.
-- Tambahkan pengujian (misalnya Playwright atau Jest/Testing Library) untuk menjaga perilaku komponen dinamis.
+1. `npm ci`
+2. `npm run lint`
+3. `npx tsc --noEmit`
+4. `npm run build`

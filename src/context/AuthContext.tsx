@@ -48,7 +48,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Cek auth saat pertama kali load
   useEffect(() => {
     refreshAuth();
-  }, []);
+  }, [refreshAuth]);
 
   // Proteksi Route & Redirect Otomatis
   useEffect(() => {

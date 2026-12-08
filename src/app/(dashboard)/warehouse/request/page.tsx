@@ -73,8 +73,6 @@ export default function RequestPage() {
 
   useEffect(() => {
     fetchRequests();
-    // fetchRequests is a stable function (no dependencies), safe to call without deps
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function fetchRequests() {

@@ -6,7 +6,7 @@ import { Notification, NotificationStats } from "@/types/api";
 import PageHeader from "@/component/PageHeader";
 import PageLayout from "@/component/PageLayout";
 import GlassCard from "@/component/Glasscard";
-import TableSkeleton, { CardSkeleton } from "@/component/TableSkeleton";
+import { CardSkeleton } from "@/component/TableSkeleton";
 import { useAuth } from "@/context/AuthContext";
 import { type SidebarRole } from "@/component/Sidebar";
 import {

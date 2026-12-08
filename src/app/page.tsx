@@ -3,13 +3,11 @@
 
 import React from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import skybase from "@/lib/api/skybase";
 import { useAuth } from "@/context/AuthContext"; // Import hook
 
 export default function Login() {
   const { user, isLoading, refreshAuth } = useAuth();
-  const router = useRouter(); // Masih perlu router untuk handling error manual jika perlu
   
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");

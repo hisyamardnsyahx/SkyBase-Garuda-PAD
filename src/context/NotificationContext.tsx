@@ -35,7 +35,7 @@ export function NotificationProvider({
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
-  const [lastReadId, setLastReadId] = useState(0);
+  const [, setLastReadId] = useState(0);
 
   // Mounted ref to prevent state updates after unmount
   const mountedRef = useRef(true);

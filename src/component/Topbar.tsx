@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Bell, Menu, X, Loader2 } from "lucide-react";
+import { Bell, Menu, X } from "lucide-react";
 import GlassCard from "./Glasscard";
 import { type SidebarRole, navigationByRole } from "./Sidebar";
 import { getUser } from "@/lib/auth/storage";
@@ -32,7 +32,6 @@ export default function TopBar({
     notifications,
     unreadCount,
     markAllAsRead,
-    isLoading: notifLoading,
   } = useNotification();
 
   const [popoverOpen, setPopoverOpen] = useState(false);
