@@ -8,10 +8,15 @@
 
 **SkyBase** is a role-based aviation operations dashboard built with Next.js App Router and TypeScript. It serves as a unified operational workspace for **Groundcrew**, **Warehouse**, and **Supervisor** teams to manage **DOC** (Document) and **ASE** (Aviation Support Equipment) inventories, aircraft validations, warehouse requests, flight schedules, and PDF operational reports.
 
+## UI Preview
+
+![SkyBase sign-in screen](docs/screenshots/homepage.png)
+
 ---
 
 ## Table of Contents
 
+- [UI Preview](#ui-preview)
 - [Key Features](#key-features)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
